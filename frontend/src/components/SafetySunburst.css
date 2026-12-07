@@ -12,13 +12,13 @@
 
 .sunburst-title {
   font: var(--text-h3);
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .sunburst-sub {
   max-width: 640px;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -27,7 +27,7 @@
   flex-wrap: wrap;
   gap: 8px 18px;
   margin: 18px 0 10px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
@@ -38,7 +38,7 @@
 }
 
 .sunburst-trail {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -75,7 +75,7 @@
 
 .sunburst-centre-label {
   font: var(--text-h3);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .sunburst-centre-label .sunburst-centre-hint {
@@ -85,14 +85,14 @@
 
 .sunburst-note {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-style: italic;
   color: var(--color-text-muted);
 }
 
 .sunburst-table {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .sunburst-table summary {
@@ -131,7 +131,7 @@
   gap: 3px;
   width: 280px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.35;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -147,7 +147,7 @@
 
 .sunburst-tip-hint {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--accent-700);
 }
 

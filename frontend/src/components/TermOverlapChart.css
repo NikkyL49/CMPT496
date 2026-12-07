@@ -12,20 +12,20 @@
 
 .overlap-title {
   font: var(--text-h3);
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .overlap-sub {
   max-width: 640px;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 .overlap-note {
   margin-top: 10px;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   background: var(--cream-200);
 }
 
@@ -34,7 +34,7 @@
   flex-wrap: wrap;
   gap: 8px 18px;
   margin: 18px 0 14px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
@@ -69,7 +69,7 @@
 
 .overlap-name {
   font: var(--text-h3);
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -85,7 +85,7 @@
   place-items: center;
   min-width: 4px;
   padding: 0;
-  font: 600 12px/1 var(--font-serif);
+  font: 600 0.75rem/1 var(--font-serif);
   border: 0;
   cursor: pointer;
 }
@@ -110,7 +110,7 @@
 }
 
 .overlap-total {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
   white-space: nowrap;
 }
@@ -129,7 +129,7 @@
   gap: 3px;
   width: 280px;
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.35;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -145,7 +145,7 @@
 
 .overlap-tip-hint {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--accent-700);
 }
 

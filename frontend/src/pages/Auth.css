@@ -10,14 +10,14 @@
 }
 
 .auth-kicker {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent-700);
   margin-bottom: 26px;
 }
 
 .auth-title {
   font: var(--text-h1);
-  font-size: 34px;
+  font-size: 2.125rem;
   margin-bottom: 24px;
 }
 
@@ -102,7 +102,7 @@
 
 .role-picker legend {
   font: var(--text-h3);
-  font-size: 17px;
+  font-size: 1.0625rem;
   padding: 0;
   margin-bottom: 22px;
 }
@@ -157,7 +157,7 @@
   }
 
   .auth-title {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 }
 
@@ -183,5 +183,5 @@
 
 .demo-box a {
   font: var(--text-h3);
-  font-size: 16px;
+  font-size: 1rem;
 }

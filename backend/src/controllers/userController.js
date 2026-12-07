@@ -1,5 +1,5 @@
 import User from "../models/User.js"
-import { EMAIL_RE, passwordIsStrong, hashPassword, checkPassword, setAuthCookie, clearAuthCookie } from "../utils/auth.js"
+import { EMAIL_RE, passwordIsStrong, hashPassword, checkPassword, setAuthCookie, clearAuthCookie, rememberFromRequest } from "../utils/auth.js"
 
 // Settings page. Every route here runs after requireAuth, so req.user is the logged-in user.
 
@@ -58,7 +58,7 @@ export async function changePassword(req, res) {
     user.passwordHash = await hashPassword(newPassword)
     user.tokenVersion += 1 // other devices are logged out...
     await user.save()
-    setAuthCookie(res, user) // ...but this one gets a fresh cookie and stays logged in
+    setAuthCookie(res, user, rememberFromRequest(req)) // ...but this one gets a fresh cookie and stays logged in, same lifetime as before
     res.status(200).json({ message: "Password changed." })
 }
 

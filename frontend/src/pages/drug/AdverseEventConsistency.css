@@ -32,7 +32,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .aec-swatch {
@@ -52,7 +52,7 @@
 
 .aec-h3 {
   font: var(--text-h2);
-  font-size: 17px;
+  font-size: 1.0625rem;
   margin-bottom: 4px;
 }
 
@@ -133,7 +133,7 @@
 }
 
 .aec-legend {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent-800);
 }
 
@@ -151,6 +151,6 @@
 
 .aec-context {
   margin: 10px 0 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent-900);
 }

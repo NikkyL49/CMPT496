@@ -122,5 +122,7 @@ Everything comes from `canadian_drug_monographs_all_applicable_meddra_v27.csv`. 
 ## Styling
 
 - Use the variables and shared classes in `global.css` (colours, type, `.btn-*`, `.pill-*`, `.badge-*`, `.input`, …) before writing new ones.
+- Font sizes are in `rem` (16px = 1rem), not `px`, so the Settings → Text size option can scale them. Keep new ones in `rem` too.
+- The top bar switches to a ☰ menu on phones and whenever the full bar doesn't fit (`components/Header.jsx`).
 - Each page has its own CSS file. Prefix its classes with the page name (e.g. `.search-page`), because Vite bundles all CSS together.
 - Severity colours have a fixed meaning: `hi` red = severe, `md` orange = moderate, `lo` yellow = mild. Don't use them for anything else.

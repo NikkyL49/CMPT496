@@ -26,18 +26,18 @@
 }
 
 .l1-kpi-label {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .l1-kpi-value {
   margin: 8px 0 6px;
   font: var(--text-h1);
-  font-size: 30px;
+  font-size: 1.875rem;
   font-variant-numeric: tabular-nums;
 }
 
 .l1-kpi-sub {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -55,7 +55,7 @@
 
 .l1-h3 {
   font: var(--text-h3);
-  font-size: 17px;
+  font-size: 1.0625rem;
   margin: 26px 0 10px;
 }
 
@@ -88,7 +88,7 @@
 
 .l1-meter-value {
   min-width: 40px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -99,7 +99,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -110,7 +110,7 @@
 .l1-brands {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--color-text-muted);
 }
@@ -119,7 +119,7 @@
   display: inline-block;
   min-width: 54px;
   padding: 5px 8px;
-  font: 600 14px/1 var(--font-serif);
+  font: 600 0.875rem/1 var(--font-serif);
   text-align: center;
   border-radius: 3px;
   font-variant-numeric: tabular-nums;
@@ -145,14 +145,14 @@
 .l1-flag-label {
   display: block;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
 }
 
 .l1-note {
   max-width: 90ch;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
