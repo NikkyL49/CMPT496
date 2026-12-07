@@ -71,12 +71,35 @@ export default function ReciprocityDumbbell({ table }) {
 
   const strongOneWay = oneWay.filter((r) => r.aToB >= 0.5).length;
   const excluded = table.rows.length - twoWay.length - oneWay.length;
+  const testable = twoWay.length + oneWay.length;
+  const share = (n) => `${Math.round((n / testable) * 100)}%`;
+  const split = [{ name: "Pairs", oneWay: oneWay.length, twoWay: twoWay.length }];
 
   return (
     <div className="chart-block">
+      <h3 className="chart-panel-title">(a) {testable} testable interaction pairs</h3>
+      <ResponsiveContainer width="100%" height={48}>
+        <BarChart data={split} layout="vertical" margin={{ top: 0, right: 20, bottom: 0, left: 10 }}>
+          <XAxis type="number" domain={[0, testable]} hide />
+          <YAxis type="category" dataKey="name" hide />
+          <Bar dataKey="oneWay" stackId="split" fill={RED} isAnimationActive={false}>
+            <LabelList
+              position="center" fill="#fff" fontSize={14} fontWeight={600}
+              formatter={() => `Named on one label only: ${oneWay.length} pairs (${share(oneWay.length)})`}
+            />
+          </Bar>
+          <Bar dataKey="twoWay" stackId="split" fill={BLUE} isAnimationActive={false}>
+            <LabelList
+              position="center" fill="#fff" fontSize={14} fontWeight={600}
+              formatter={() => `Both: ${twoWay.length} (${share(twoWay.length)})`}
+            />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+
       <div className="chart-pair">
         <div>
-          <h3 className="chart-panel-title">(a) Named on both labels ({twoWay.length} pairs)</h3>
+          <h3 className="chart-panel-title">(b) Named on both labels ({twoWay.length} pairs)</h3>
           <ul className="chart-legend">
             <li><span className="legend-swatch legend-swatch--round" style={{ background: BLUE }} />First drug's labels name the second</li>
             <li><span className="legend-swatch legend-swatch--round" style={{ background: RED }} />Second drug's labels name the first</li>
@@ -98,7 +121,7 @@ export default function ReciprocityDumbbell({ table }) {
         </div>
 
         <div>
-          <h3 className="chart-panel-title">(b) Named on one label only ({oneWay.length} pairs)</h3>
+          <h3 className="chart-panel-title">(c) Named on one label only ({oneWay.length} pairs)</h3>
           <ul className="chart-legend">
             <li><span className="legend-swatch" style={{ background: RED }} />{strongOneWay} pairs at 50% or more</li>
             <li><span className="legend-swatch" style={{ background: RED_LIGHT }} />{oneWay.length - strongOneWay} pairs under 50%</li>
@@ -127,7 +150,7 @@ export default function ReciprocityDumbbell({ table }) {
       </div>
 
       <p className="chart-hint">
-        In every pair in (b), none of the partner's labels name the naming drug. Hover over a bar to see its
+        In every pair in (c), none of the partner's labels name the naming drug. Hover over a bar to see its
         pairs. {excluded} pairs are not shown because one drug only exists inside combination products, so
         the reverse direction could not be measured.
       </p>

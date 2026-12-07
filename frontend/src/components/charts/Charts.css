@@ -133,6 +133,7 @@
 .chart-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  margin-top: 1.5rem;
   gap: 1.5rem 2rem;
 }
 
