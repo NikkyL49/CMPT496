@@ -23,7 +23,7 @@
 
 .inc-title {
   font: var(--text-h1);
-  font-size: 34px;
+  font-size: 2.125rem;
 }
 
 .inc-exports {
@@ -32,7 +32,7 @@
 }
 
 .inc-exports .pill {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 /* KPI cards */
@@ -51,13 +51,13 @@
 }
 
 .inc-kpi-label {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .inc-kpi-value {
   margin: 12px 0 8px;
   font: var(--text-hero);
-  font-size: 38px;
+  font-size: 2.375rem;
 }
 
 .inc-kpi-sub {
@@ -99,7 +99,7 @@
 }
 
 .inc-filters .sort-chip {
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 8px 13px;
 }
 
@@ -112,13 +112,13 @@
 .inc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .inc-table thead th {
   padding: 16px 20px 12px;
   font: var(--text-kicker);
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: left;
@@ -156,7 +156,7 @@
   display: inline-block;
   min-width: 44px;
   padding: 6px 8px;
-  font: 600 15px/1 var(--font-serif);
+  font: 600 0.9375rem/1 var(--font-serif);
   text-align: center;
   border-radius: 3px;
   font-variant-numeric: tabular-nums;
@@ -195,13 +195,13 @@
 
 .status-btn {
   padding: 6px 12px;
-  font-size: 14px;
+  font-size: 0.875rem;
   border-radius: 999px;
 }
 
 .status-pill {
   padding: 6px 12px;
-  font: 600 14px/1 var(--font-serif);
+  font: 600 0.875rem/1 var(--font-serif);
   border-radius: 999px;
 }
 
@@ -216,23 +216,23 @@
 }
 
 .status-next {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .status-by {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
 }
 
 .status-flags {
   padding: 5px 9px;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .inc-note {
   max-width: 90ch;
   margin-top: 18px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -272,7 +272,7 @@
 
 .inc-banner-top .badge {
   padding: 6px 12px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .inc-banner-scores {
@@ -283,7 +283,7 @@
 
 .inc-banner-note {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -293,20 +293,20 @@
 
 .inc-low {
   margin-left: 8px;
-  font-size: 12px;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
 }
 
 .inc-sub {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
 .inc-banner-title {
   font: var(--text-h1);
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 
 .inc-banner-sub {
@@ -328,7 +328,7 @@
 }
 
 .inc-group-label {
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
 
 .inc-group-value {
@@ -358,13 +358,13 @@
 
 .inc-more {
   align-self: center;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 .inc-h2 {
   font: var(--text-h2);
-  font-size: 21px;
+  font-size: 1.3125rem;
   margin: 32px 0 14px;
 }
 
@@ -415,7 +415,7 @@
   display: inline-block;
   min-width: 44px;
   margin-left: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -450,7 +450,7 @@
 
 .inc-flag-meta {
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -465,7 +465,7 @@
 .inc-actions a,
 .inc-actions button {
   padding: 12px 20px;
-  font-size: 16px;
+  font-size: 1rem;
   text-decoration: none;
 }
 
@@ -505,7 +505,7 @@
   top: 12px;
   right: 14px;
   padding: 4px 10px;
-  font-size: 28px;
+  font-size: 1.75rem;
   line-height: 1;
   background: none;
   border: 0;
@@ -529,12 +529,12 @@
   display: block;
   margin-bottom: 10px;
   font: var(--text-h3);
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 .company-chip {
   padding: 7px 13px;
-  font: 600 14px/1.1 var(--font-serif);
+  font: 600 0.875rem/1.1 var(--font-serif);
   color: var(--accent-900);
   background: var(--accent-100);
   border: 1.5px solid var(--accent-900);
@@ -561,7 +561,7 @@
 
 .modal-actions button {
   padding: 13px;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 @media (max-width: 900px) {

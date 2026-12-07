@@ -47,12 +47,12 @@
   /* Typography — Source Serif 4 */
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  --text-hero: 600 42px/1.12 var(--font-serif);
-  --text-h1: 600 30px/1.12 var(--font-serif);
-  --text-h2: 600 19px/1.2 var(--font-serif);
-  --text-h3: 600 15px/1.2 var(--font-serif);
-  --text-body: 400 15px/1.45 var(--font-serif);
-  --text-kicker: 600 10px/1 var(--font-serif);
+  --text-hero: 600 2.625rem/1.12 var(--font-serif);
+  --text-h1: 600 1.875rem/1.12 var(--font-serif);
+  --text-h2: 600 1.1875rem/1.2 var(--font-serif);
+  --text-h3: 600 0.9375rem/1.2 var(--font-serif);
+  --text-body: 400 0.9375rem/1.45 var(--font-serif);
+  --text-kicker: 600 0.625rem/1 var(--font-serif);
 }
 
 /* Base */
@@ -161,7 +161,7 @@ h3, .text-h3 { font: var(--text-h3); }
 .badge {
   display: inline-block;
   padding: 4px 8px;
-  font: 600 12px/1.2 var(--font-serif);
+  font: 600 0.75rem/1.2 var(--font-serif);
   border-radius: 2px;
   white-space: nowrap;
 }
@@ -183,7 +183,7 @@ h3, .text-h3 { font: var(--text-h3); }
 
 .btn-secondary {
   font: var(--text-h3);
-  font-size: 17px;
+  font-size: 1.0625rem;
   padding: 9px 16px;
   color: var(--color-text);
   background: var(--accent-100);
@@ -200,7 +200,7 @@ h3, .text-h3 { font: var(--text-h3); }
   display: block;
   width: 100%;
   padding: 15px 16px;
-  font-size: 17px;
+  font-size: 1.0625rem;
   text-align: center;
   text-decoration: none;
 }
@@ -218,7 +218,7 @@ a.btn-primary:hover {
 .field label {
   display: block;
   font: var(--text-h3);
-  font-size: 16px;
+  font-size: 1rem;
   margin-bottom: 6px;
 }
 
@@ -245,7 +245,7 @@ a.btn-primary:hover {
 
 .field-error {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--severity-hi-ink);
 }
 
@@ -294,7 +294,7 @@ a.btn-primary:hover {
 
 /* Pills (status labels and small actions) */
 .pill {
-  font: 600 14px/1 var(--font-serif);
+  font: 600 0.875rem/1 var(--font-serif);
   padding: 8px 12px;
   border-radius: 999px;
   white-space: nowrap;
@@ -456,7 +456,7 @@ a.btn-primary:hover {
 
 .tab {
   padding: 10px 18px;
-  font: 400 19px/1.2 var(--font-serif);
+  font: 400 1.1875rem/1.2 var(--font-serif);
   color: var(--color-text-muted);
   background: var(--cream-100);
   border: 1px solid var(--cream-200);
@@ -486,7 +486,7 @@ a.btn-primary:hover {
 
 /* Small toggle chips (chart sort/filter controls) */
 .sort-chip {
-  font: 600 13px/1 var(--font-serif);
+  font: 600 0.8125rem/1 var(--font-serif);
   padding: 7px 11px;
   color: var(--accent-800);
   background: var(--accent-100);
@@ -531,7 +531,7 @@ a.btn-primary:hover {
 .term-chip {
   display: inline-block;
   padding: 5px 12px;
-  font: 600 14px/1.25 var(--font-serif);
+  font: 600 0.875rem/1.25 var(--font-serif);
   border-radius: 999px;
 }
 
@@ -540,7 +540,7 @@ a.btn-primary:hover {
 }
 
 .term-caps {
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   background: var(--cream-200);
@@ -573,7 +573,7 @@ a.btn-primary:hover {
 .rec-badge {
   display: inline-block;
   padding: 5px 10px;
-  font: 600 13px/1.2 var(--font-serif);
+  font: 600 0.8125rem/1.2 var(--font-serif);
   border-radius: 3px;
 }
 

@@ -47,8 +47,15 @@ export function getUserLocation() {
 export async function geocode(text) {
   const params = new URLSearchParams({ q: text, format: 'jsonv2', limit: '1', countrycodes: 'ca' })
   const res = await fetch(`${NOMINATIM_URL}?${params}`, { headers: { 'Accept-Language': 'en' } })
-  if (!res.ok) throw new Error("Couldn't look up that address. Try again in a moment.")
-  const [hit] = await res.json()
+  const busy = "Couldn't look up that address. Try again in a moment."
+  if (!res.ok) throw new Error(busy)
+  let hits
+  try {
+    hits = JSON.parse(await res.text()) // a busy server can send an error page instead
+  } catch {
+    throw new Error(busy)
+  }
+  const [hit] = Array.isArray(hits) ? hits : []
   if (!hit) return null
   return { lat: Number(hit.lat), lng: Number(hit.lon), label: hit.display_name.split(',').slice(0, 2).join(',') }
 }
@@ -90,21 +97,26 @@ out center tags 30;
 (nwr["amenity"~"^(clinic|doctors)$"](${a});nwr["healthcare"~"^(clinic|doctor|centre)$"](${a}););
 out center tags 100;`
 
-  let res
+  // A busy server can answer "200 OK" with an XML/HTML error page, or with JSON
+  // that only carries a "remark" about a timeout. Treat both like a failed try.
+  let data = null
   for (const url of OVERPASS_URLS) {
     try {
       const trySignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(TRY_TIMEOUT_MS)]) : AbortSignal.timeout(TRY_TIMEOUT_MS)
-      res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal: trySignal })
-      if (res.ok) break
+      const res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }), signal: trySignal })
+      if (!res.ok) continue
+      const body = JSON.parse(await res.text())
+      if (!Array.isArray(body.elements) || (body.remark && !body.elements.length)) continue
+      data = body
+      break
     } catch (err) {
-      if (signal?.aborted) throw err // the user moved on; a timeout just means try the next server
-      res = null
+      if (signal?.aborted) throw err // the user moved on; a timeout or bad reply just means try the next server
     }
   }
-  if (!res?.ok) {
+  if (!data) {
     throw new Error("The free map service is busy right now. Try again in a minute.")
   }
-  const { elements = [] } = await res.json()
+  const { elements } = data
 
   const seen = new Set()
   return elements

@@ -156,6 +156,8 @@ function Search({ initialQuery = '', mode = null }) {
   const [companies, setCompanies] = useState(new Set())
   const [pregnancy, setPregnancy] = useState(new Set())
   const [limit, setLimit] = useState(PAGE_SIZE)
+  // Phones: the filters fold behind a "Filters" button so results come first
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const savedIds = useStore(savedStore)
   const canSeeReport = useCan('/inconsistency')
 
@@ -189,7 +191,8 @@ function Search({ initialQuery = '', mode = null }) {
       return b.score - a.score || a.r.label.localeCompare(b.r.label)
     })
 
-  const hasFilters = classes.size || ingredients.size || companies.size || pregnancy.size
+  const activeFilters = classes.size + ingredients.size + companies.size + pregnancy.size
+  const hasFilters = activeFilters > 0
   const modeInfo = SEARCH_MODES.find((m) => m.id === mode)
 
   // Any change to filters or sort starts the list from the top again
@@ -211,67 +214,82 @@ function Search({ initialQuery = '', mode = null }) {
         <aside className="filters" aria-label="Filters">
           <div className="filters-head">
             <span className="kicker filters-kicker">Filter</span>
+            <button
+              type="button"
+              className="filters-toggle"
+              aria-expanded={filtersOpen}
+              aria-controls="search-filters"
+              onClick={() => setFiltersOpen((o) => !o)}
+            >
+              Filters
+              {activeFilters > 0 && <span className="filters-count">{activeFilters}</span>}
+              <span className="filters-chevron" aria-hidden="true">
+                {filtersOpen ? '▴' : '▾'}
+              </span>
+            </button>
             <button type="button" className="link-button" onClick={resetFilters} disabled={!hasFilters}>
               Reset
             </button>
           </div>
 
-          {catalog && (
-            <>
-              <FilterGroup
-                title="Drug class"
-                options={classOptions}
-                selected={classes}
-                onToggle={(v) => {
-                  setClasses((s) => toggleInSet(s, v))
-                  resetLimit()
-                }}
-              />
+          <div id="search-filters" className={`filters-body${filtersOpen ? ' is-open' : ''}`}>
+            {catalog && (
+              <>
+                <FilterGroup
+                  title="Drug class"
+                  options={classOptions}
+                  selected={classes}
+                  onToggle={(v) => {
+                    setClasses((s) => toggleInSet(s, v))
+                    resetLimit()
+                  }}
+                />
 
-              <FilterGroup
-                title="Active ingredient"
-                options={ingredientOptions}
-                selected={ingredients}
-                onToggle={(v) => {
-                  setIngredients((s) => toggleInSet(s, v))
-                  resetLimit()
-                }}
-              />
+                <FilterGroup
+                  title="Active ingredient"
+                  options={ingredientOptions}
+                  selected={ingredients}
+                  onToggle={(v) => {
+                    setIngredients((s) => toggleInSet(s, v))
+                    resetLimit()
+                  }}
+                />
 
-              <FilterGroup
-                title="Company"
-                options={companyOptions}
-                selected={companies}
-                onToggle={(v) => {
-                  setCompanies((s) => toggleInSet(s, v))
-                  resetLimit()
-                }}
-              />
+                <FilterGroup
+                  title="Company"
+                  options={companyOptions}
+                  selected={companies}
+                  onToggle={(v) => {
+                    setCompanies((s) => toggleInSet(s, v))
+                    resetLimit()
+                  }}
+                />
 
-              <fieldset className="filter-group">
-                <legend className="filter-title">Pregnancy advice</legend>
-                <div className="severity-toggles">
-                  {PREGNANCY.filter((p) => pregnancyCounts.has(p.id)).map((p) => {
-                    const on = pregnancy.has(p.id)
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        aria-pressed={on}
-                        className={`rec-badge rec-${p.id} severity-toggle${pregnancy.size && !on ? ' is-dimmed' : ''}`}
-                        onClick={() => {
-                          setPregnancy((set) => toggleInSet(set, p.id))
-                          resetLimit()
-                        }}
-                      >
-                        {p.label} ({pregnancyCounts.get(p.id)})
-                      </button>
-                    )
-                  })}
-                </div>
-              </fieldset>
-            </>
-          )}
+                <fieldset className="filter-group">
+                  <legend className="filter-title">Pregnancy advice</legend>
+                  <div className="severity-toggles">
+                    {PREGNANCY.filter((p) => pregnancyCounts.has(p.id)).map((p) => {
+                      const on = pregnancy.has(p.id)
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          aria-pressed={on}
+                          className={`rec-badge rec-${p.id} severity-toggle${pregnancy.size && !on ? ' is-dimmed' : ''}`}
+                          onClick={() => {
+                            setPregnancy((set) => toggleInSet(set, p.id))
+                            resetLimit()
+                          }}
+                        >
+                          {p.label} ({pregnancyCounts.get(p.id)})
+                        </button>
+                      )
+                    })}
+                  </div>
+                </fieldset>
+              </>
+            )}
+          </div>
         </aside>
 
         <section className="results" aria-live="polite">

@@ -4,7 +4,11 @@ import User from "../models/User.js"
 
 const SALT_ROUNDS = 12
 const COOKIE_NAME = "token"
-const SESSION_DAYS = 7
+// "Keep me signed in" ticked: the cookie lasts REMEMBER_DAYS.
+// Unticked: a browser-session cookie (gone when the browser closes), and the
+// token itself expires after SESSION_HOURS in case the browser restores it.
+const REMEMBER_DAYS = 30
+const SESSION_HOURS = 24
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -23,16 +27,25 @@ export const checkPassword = (pw, hash) => bcrypt.compare(pw, hash)
 // httpOnly means page JavaScript can't read it, so an XSS bug can't steal it.
 // ver = the user's tokenVersion right now. Raising tokenVersion (password
 // change / reset) makes every older token stop working.
-export function setAuthCookie(res, user) {
-    const token = jwt.sign({ sub: String(user._id), ver: user.tokenVersion }, process.env.JWT_SECRET, {
-        expiresIn: `${SESSION_DAYS}d`,
+// rem = whether "Keep me signed in" was ticked, so a new cookie (after a
+// password change) keeps the same lifetime.
+export function setAuthCookie(res, user, remember = true) {
+    const token = jwt.sign({ sub: String(user._id), ver: user.tokenVersion, rem: remember }, process.env.JWT_SECRET, {
+        expiresIn: remember ? `${REMEMBER_DAYS}d` : `${SESSION_HOURS}h`,
     })
     res.cookie(COOKIE_NAME, token, {
         httpOnly: true,
         sameSite: "lax",
         secure: process.env.NODE_ENV === "production", // https only when deployed
-        maxAge: SESSION_DAYS * 24 * 60 * 60 * 1000,
+        // no maxAge = session cookie, deleted when the browser closes
+        ...(remember ? { maxAge: REMEMBER_DAYS * 24 * 60 * 60 * 1000 } : {}),
     })
+}
+
+// Whether the current login was "Keep me signed in" (true for older tokens)
+export function rememberFromRequest(req) {
+    const payload = jwt.decode(req.cookies?.[COOKIE_NAME] ?? "")
+    return payload?.rem ?? true
 }
 
 export function clearAuthCookie(res) {

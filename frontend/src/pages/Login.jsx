@@ -32,8 +32,7 @@ function Login({ notice, returnTo }) {
 
     setSubmitting(true)
     try {
-      // TODO: pass `remember` to the real API (session vs. persistent token)
-      const user = await login(email, password)
+      const user = await login(email, password, remember)
       // Back to the page that asked them to log in, else their landing page
       window.location.hash = returnTo?.startsWith('#/') ? returnTo : `#${user.landingPage || '/'}`
     } catch (err) {

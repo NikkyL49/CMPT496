@@ -10,7 +10,7 @@
 
 .ix-title {
   font: var(--text-h1);
-  font-size: 34px;
+  font-size: 2.125rem;
   margin-bottom: 24px;
 }
 
@@ -39,7 +39,7 @@
 
 .ix-count {
   margin-left: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
@@ -70,7 +70,7 @@
 
 .ix-summary .badge {
   padding: 7px 12px;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .ix-summary-note {
@@ -81,7 +81,7 @@
 .ix-how,
 .ix-note {
   max-width: 75ch;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -134,12 +134,12 @@
 
 .ix-card-head .badge {
   padding: 6px 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .ix-pair {
   font: var(--text-h2);
-  font-size: 21px;
+  font-size: 1.3125rem;
 }
 
 .ix-pair a {
@@ -154,7 +154,7 @@
 
 .ix-tag {
   margin-left: auto;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 
@@ -165,7 +165,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .ix-dir.is-none {
@@ -175,7 +175,7 @@
 /* Section headings */
 .ix-h2 {
   font: var(--text-h2);
-  font-size: 21px;
+  font-size: 1.3125rem;
   margin: 36px 0 14px;
 }
 
@@ -227,7 +227,7 @@
 
 .mech-count {
   margin-top: 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-text-muted);
 }
 

@@ -45,8 +45,9 @@ export async function restoreSession() {
 
 // ---- Log in / sign up / log out ----
 
-export async function login(email, password) {
-  const { user, savedDrugs } = await api('POST', '/auth/login', { email, password })
+// remember = "Keep me signed in": 30 days if true, else until the browser closes
+export async function login(email, password, remember = true) {
+  const { user, savedDrugs } = await api('POST', '/auth/login', { email, password, remember })
   sessionStore.set((s) => ({ ...s, user, viewRole: user.defaultRole }))
   loadAccountSaved(savedDrugs)
   await mergeGuestSaved() // drugs saved while logged out join the account
