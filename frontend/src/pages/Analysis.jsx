@@ -1,5 +1,5 @@
 import MatchResultsChart from "../components/charts/MatchResultsChart";
-import ReciprocityScatter from "../components/charts/ReciprocityScatter";
+import ReciprocityDumbbell from "../components/charts/ReciprocityDumbbell";
 import CoverageByYearChart from "../components/charts/CoverageByYearChart";
 import WithinDrugChart from "../components/charts/WithinDrugChart";
 import { useAnalysisTables } from "../data/analysis";
@@ -46,7 +46,7 @@ export default function Analysis() {
         <p className="chart-takeaway">
           Most documented interactions appear on only one of the two drugs' labels.
         </p>
-        <ReciprocityScatter table={tables["reciprocity"]} />
+        <ReciprocityDumbbell table={tables["reciprocity"]} />
       </section>
 
       <section className="analysis-section">

@@ -129,3 +129,16 @@
   font-size: 0.8rem;
   color: var(--text-muted, #666);
 }
+
+.chart-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  margin-top: 1.5rem;
+  gap: 1.5rem 2rem;
+}
+
+.chart-panel-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
