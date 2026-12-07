@@ -77,7 +77,7 @@ a.card:hover {
   margin-top: auto;
   align-self: flex-end;
   font: var(--text-h3);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent-700);
   text-decoration: none;
 }
@@ -95,12 +95,12 @@ a.card:hover {
 }
 
 .recent-title {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 
 .view-all {
   font: var(--text-h3);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--accent-700);
   text-decoration: none;
 }
@@ -116,7 +116,7 @@ a.card:hover {
 .monograph-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .monograph-table th {
@@ -156,7 +156,7 @@ a.card:hover {
   gap: 10px;
   margin-top: 24px;
   padding: 12px 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
   background: var(--severity-lo-ground);
   border-left: 3px solid var(--severity-lo-ink);
 }
@@ -172,7 +172,7 @@ a.card:hover {
   }
 
   .hero .text-hero {
-    font-size: 32px;
+    font-size: 2rem;
   }
 
   .notice {

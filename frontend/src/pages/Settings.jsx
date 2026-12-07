@@ -10,6 +10,7 @@ import { sessionStore } from '../data/session'
 import { savedStore, clearSaved } from '../data/saved'
 import { products } from '../data/search'
 import { useStore } from '../utils/store'
+import { textSizeStore, setTextSize, TEXT_SIZES } from '../data/textSize'
 import { downloadFile, today } from '../utils/download'
 import {
   EMAIL_RE,
@@ -25,6 +26,7 @@ const SECTIONS = [
   { id: 'profile', label: 'Profile' },
   { id: 'role', label: 'Role & landing page' },
   { id: 'notifications', label: 'Notifications' },
+  { id: 'text-size', label: 'Text size' },
   { id: 'password', label: 'Password' },
   { id: 'delete', label: 'Delete account', danger: true },
 ]
@@ -304,6 +306,35 @@ function NotificationsSection({ user }) {
   )
 }
 
+/* ---------- Text size ---------- */
+
+// Saved in this browser (data/textSize.js), so it works logged out too
+function TextSizeSection() {
+  const current = useStore(textSizeStore)
+  return (
+    <section id="text-size" className="settings-card">
+      <h2 className="card-heading">Text size</h2>
+      <p className="card-text">Makes all text on MonoByte bigger or smaller on this device.</p>
+      <div className="role-chips text-size-chips" role="group" aria-label="Text size">
+        {TEXT_SIZES.map((size) => (
+          <button
+            key={size.id}
+            type="button"
+            className={`role-chip${current === size.id ? ' is-active' : ''}`}
+            aria-pressed={current === size.id}
+            onClick={() => setTextSize(size.id)}
+          >
+            {size.label}
+          </button>
+        ))}
+      </div>
+      <p className="text-size-preview">
+        Preview: Serious warnings and precautions are listed first on every drug page.
+      </p>
+    </section>
+  )
+}
+
 /* ---------- Role & landing page ---------- */
 
 function RoleSection({ user }) {
@@ -500,6 +531,9 @@ function Settings() {
         <p className="auth-switch">
           New here? <a href="#/signup">Create an account</a>
         </p>
+        <div className="settings-locked-extra">
+          <TextSizeSection />
+        </div>
       </main>
     )
   }
@@ -532,6 +566,7 @@ function Settings() {
         <ProfileHeader key={user.email} user={user} />
         <RoleSection user={user} />
         <NotificationsSection user={user} />
+        <TextSizeSection />
         <PasswordSection />
         <DataSection user={user} />
         <DangerZone />

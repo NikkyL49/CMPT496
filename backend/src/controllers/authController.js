@@ -38,10 +38,12 @@ export async function signup(req, res) {
     res.status(201).json({ user: user.toPublic() })
 }
 
-// POST /api/auth/login  { email, password }
+// POST /api/auth/login  { email, password, remember }
+// remember = "Keep me signed in": 30 days if true (or left out), else until the browser closes
 export async function login(req, res) {
     const email = normEmail(req.body?.email)
     const password = req.body?.password
+    const remember = req.body?.remember !== false
     const user = await User.findOne({ email }).select("+passwordHash")
 
     // Same message for unknown email and wrong password, so the form
@@ -50,7 +52,7 @@ export async function login(req, res) {
         return res.status(401).json({ message: "Incorrect email or password." })
     }
 
-    setAuthCookie(res, user)
+    setAuthCookie(res, user, remember)
     res.status(200).json({ user: user.toPublic(), savedDrugs: user.savedDrugs })
 }
 
